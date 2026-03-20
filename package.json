@@ -1,14 +1,13 @@
 {
-  "name": "fairwayiq",
+  "name": "satmap-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "Multi-vertical geospatial ML platform",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
     "dev:server": "cd server && npm run dev",
-    "dev:app": "cd app && npx expo start --web",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

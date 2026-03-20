@@ -1,11 +1,14 @@
 """
-Shared class constants for the FairwayIQ segmentation pipeline.
+Shared class constants for the SatMap segmentation pipeline.
 
-Single source of truth for class IDs, names, and colors used across
-all pipeline steps (02_ndvi_baseline, 03_label_generator, 04_eval, 05_export).
+These are the DEFAULT (golf) class definitions for backward compatibility.
+New code should use vertical profiles via:
+    from pipeline.verticals import get_vertical
+    profile = get_vertical("golf")
+    profile.class_ids, profile.class_names, etc.
 """
 
-# Class ID mapping: name -> integer
+# Default class ID mapping (golf vertical — backward compatibility)
 CLASS_IDS = {
     "unknown": 0,
     "fairway": 1,
@@ -19,7 +22,7 @@ CLASS_IDS = {
 # Reverse mapping: integer -> name
 CLASS_NAMES = {v: k for k, v in CLASS_IDS.items()}
 
-# Convenience aliases matching the old per-file constants
+# Convenience aliases
 CLASS_BACKGROUND = CLASS_IDS["unknown"]
 CLASS_FAIRWAY = CLASS_IDS["fairway"]
 CLASS_GREEN = CLASS_IDS["green"]
@@ -41,7 +44,7 @@ CLASS_COLORS = {
     6: (0.55, 0.76, 0.29, 0.5),   # rough — olive
 }
 
-# Integer-to-name mapping for the 6 non-background feature classes used in export
+# Integer-to-name mapping for the 6 non-background feature classes
 CLASS_MAP = {
     1: "fairway",
     2: "green",

@@ -3,6 +3,10 @@ End-to-end Pipeline Runner with Experiment Tracking.
 
 Orchestrates: fetch → segment → label → evaluate → export
 
+Supports multiple industry verticals via the --vertical flag.
+Each vertical provides its own class definitions, thresholds,
+and processing rules.
+
 Karpathy workflow:
   1. Run baseline with default config
   2. Read the numbers
@@ -12,29 +16,36 @@ Karpathy workflow:
   6. Repeat.
 
 Usage:
-    # Full pipeline on a course list
+    # Golf (default vertical)
     python run_pipeline.py --courses courses.csv --experiment ndvi-v1
 
-    # Just re-evaluate after changing thresholds in config.py
-    python run_pipeline.py --eval-only --experiment ndvi-v2 \
-        --notes "raised NDVI_MAINTAINED_GRASS from 0.40 to 0.45"
+    # Pool detection
+    python run_pipeline.py --vertical pool_detection --courses parcels.csv \
+        --experiment pool-v1
 
-    # Process + evaluate (skip fetch if tiles already cached)
-    python run_pipeline.py --courses courses.csv --experiment ndvi-v3 \
-        --skip-fetch --notes "added bunker adjacency heuristic"
+    # Agriculture
+    python run_pipeline.py --vertical agriculture --courses fields.csv \
+        --experiment ag-v1
 
-    # Export production GeoJSON for courses meeting quality bar
-    python run_pipeline.py --export --courses courses.csv \
-        --min-confidence 0.60
+    # Just re-evaluate after changing thresholds
+    python run_pipeline.py --vertical golf --eval-only --experiment ndvi-v2 \
+        --notes "raised maintained_grass from 0.40 to 0.45"
+
+    # Export production GeoJSON
+    python run_pipeline.py --export --courses courses.csv --min-confidence 0.60
 
     # Leaderboard
     python run_pipeline.py --leaderboard
 
     # Compare two experiments
     python run_pipeline.py --compare exp1 exp2
+
+    # List available verticals
+    python run_pipeline.py --list-verticals
 """
 
 import importlib
+import importlib.util
 import json
 import sys
 import time
@@ -90,7 +101,25 @@ _mod_04 = _lazy("04_eval.py")
 _mod_05 = _lazy("05_export.py")
 
 
+def _load_vertical(name: str):
+    """Load a vertical profile by name."""
+    # Add pipeline dir to sys.path so verticals can import properly
+    pipeline_dir = str(Path(__file__).parent)
+    if pipeline_dir not in sys.path:
+        sys.path.insert(0, pipeline_dir)
+
+    # Also add parent dir so 'pipeline.verticals' package imports work
+    parent_dir = str(Path(__file__).parent.parent)
+    if parent_dir not in sys.path:
+        sys.path.insert(0, parent_dir)
+
+    from pipeline.verticals.registry import get_vertical
+    return get_vertical(name)
+
+
 @click.command()
+@click.option("--vertical", type=str, default="golf",
+              help="Vertical profile: golf, pool_detection, agriculture")
 @click.option("--courses", type=click.Path(exists=True),
               help="CSV file: course_id, center_lat, center_lon")
 @click.option("--experiment", type=str,
@@ -98,9 +127,9 @@ _mod_05 = _lazy("05_export.py")
 @click.option("--notes", type=str, default="",
               help="Notes for this experiment run")
 @click.option("--limit", type=int, default=None,
-              help="Max courses to process")
+              help="Max items to process")
 @click.option("--skip-fetch", is_flag=True,
-              help="Skip NAIP tile fetching (use cached)")
+              help="Skip imagery fetching (use cached)")
 @click.option("--skip-segment", is_flag=True,
               help="Skip segmentation (use existing masks)")
 @click.option("--eval-only", is_flag=True,
@@ -113,24 +142,30 @@ _mod_05 = _lazy("05_export.py")
               help="Print experiment leaderboard")
 @click.option("--compare", nargs=2, type=str, default=None,
               help="Compare two experiments")
+@click.option("--list-verticals", is_flag=True,
+              help="List available verticals")
 @click.option("--force", is_flag=True,
               help="Force re-process even if cached")
 def main(
-    courses, experiment, notes, limit, skip_fetch, skip_segment,
-    eval_only, do_export, min_confidence, leaderboard, compare, force,
+    vertical, courses, experiment, notes, limit, skip_fetch, skip_segment,
+    eval_only, do_export, min_confidence, leaderboard, compare,
+    list_verticals, force,
 ):
     """
-    FairwayIQ Satellite Segmentation Pipeline.
+    SatMap Geospatial Segmentation Pipeline.
 
     Karpathy method: measure → change one thing → measure again.
     """
-    # Import here to avoid circular deps and allow --leaderboard without
-    # loading heavy deps
     from utils.metrics import ExperimentTracker
 
     tracker = ExperimentTracker(EXPERIMENTS_DIR)
 
-    # ── Quick commands (no courses needed) ─────────────────────────
+    # ── List verticals ──────────────────────────────────────────
+    if list_verticals:
+        _list_all_verticals()
+        return
+
+    # ── Quick commands (no courses needed) ─────────────────────
     if leaderboard:
         print(tracker.print_leaderboard())
         return
@@ -139,7 +174,13 @@ def main(
         print(tracker.compare(compare[0], compare[1]))
         return
 
-    # ── Eval-only mode ─────────────────────────────────────────────
+    # ── Load vertical profile ──────────────────────────────────
+    profile = _load_vertical(vertical)
+    print(f"\n  Vertical: {profile.display_name}")
+    print(f"  Classes: {list(profile.class_ids.keys())}")
+    print(f"  Imagery: {profile.imagery_sources}")
+
+    # ── Eval-only mode ─────────────────────────────────────────
     if eval_only:
         if not experiment:
             print("--eval-only requires --experiment name")
@@ -157,24 +198,25 @@ def main(
         )
         return
 
-    # ── Full pipeline requires courses ─────────────────────────────
+    # ── Full pipeline requires input data ──────────────────────
     if not courses:
         print("Provide --courses CSV, --eval-only, --leaderboard, "
-              "or --compare")
+              "--compare, or --list-verticals")
         sys.exit(1)
 
     courses_path = Path(courses)
     start_time = time.time()
 
     print(f"\n{'='*60}")
-    print(f"  FAIRWAYIQ SATELLITE SEGMENTATION PIPELINE")
+    print(f"  SATMAP SEGMENTATION PIPELINE")
+    print(f"  Vertical: {profile.display_name}")
     print(f"  Experiment: {experiment or 'unnamed'}")
     print(f"  Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}\n")
 
-    # ── Step 1: Fetch NAIP tiles ───────────────────────────────────
+    # ── Step 1: Fetch imagery ────────────────────────────────
     if not skip_fetch and not eval_only:
-        print("Step 1/4: Fetching NAIP tiles...")
+        print("Step 1/4: Fetching imagery...")
         fetch_stats = _mod_01().fetch_batch(
             courses_path, NAIP_TILES_DIR, limit=limit, force=force,
         )
@@ -182,24 +224,28 @@ def main(
     else:
         print("Step 1/4: Skipped (using cached tiles)\n")
 
-    # ── Step 2: NDVI Segmentation ──────────────────────────────────
+    # ── Step 2: Segmentation ─────────────────────────────────
     if not skip_segment and not eval_only:
-        print("Step 2/4: Running NDVI baseline segmentation...")
-        seg_stats = _mod_02().segment_batch(NAIP_TILES_DIR, OUTPUT_DIR, limit=limit)
+        print(f"Step 2/4: Running {profile.name} segmentation...")
+        seg_stats = _mod_02().segment_batch(
+            NAIP_TILES_DIR, OUTPUT_DIR, limit=limit, profile=profile,
+        )
         print(f"  Segment: {seg_stats}\n")
     else:
         print("Step 2/4: Skipped (using existing masks)\n")
 
-    # ── Step 3: Generate labels (if test set doesn't exist) ────────
+    # ── Step 3: Generate labels (if test set doesn't exist) ──
     test_set_path = TEST_SET_DIR / "test.json"
     if not test_set_path.exists():
         print("Step 3/4: Generating ground truth labels from OSM...")
-        split_stats = _mod_03().build_test_set(courses_path, NAIP_TILES_DIR, LABELS_DIR)
+        split_stats = _mod_03().build_test_set(
+            courses_path, NAIP_TILES_DIR, LABELS_DIR, profile=profile,
+        )
         print(f"  Labels: {split_stats}\n")
     else:
         print("Step 3/4: Skipped (test set already exists)\n")
 
-    # ── Step 4: Evaluate ───────────────────────────────────────────
+    # ── Step 4: Evaluate ─────────────────────────────────────
     if experiment:
         print("Step 4/4: Running evaluation...")
         mod_04 = _mod_04()
@@ -219,19 +265,40 @@ def main(
     else:
         print("Step 4/4: Skipped (no --experiment name provided)\n")
 
-    # ── Optional: Export GeoJSON ───────────────────────────────────
+    # ── Optional: Export GeoJSON ─────────────────────────────
     if do_export:
         print(f"\nExporting GeoJSON (min confidence: {min_confidence})...")
         export_stats = _mod_05().export_batch(
-            courses_path, OUTPUT_DIR, limit=limit,
+            courses_path, OUTPUT_DIR, limit=limit, profile=profile,
         )
         print(f"  Export: {export_stats}")
 
-    # ── Done ───────────────────────────────────────────────────────
+    # ── Done ─────────────────────────────────────────────────
     elapsed = time.time() - start_time
     print(f"\n{'='*60}")
     print(f"  Pipeline complete in {elapsed:.0f}s")
     print(f"{'='*60}\n")
+
+
+def _list_all_verticals():
+    """Print all available verticals."""
+    pipeline_dir = str(Path(__file__).parent)
+    if pipeline_dir not in sys.path:
+        sys.path.insert(0, pipeline_dir)
+    parent_dir = str(Path(__file__).parent.parent)
+    if parent_dir not in sys.path:
+        sys.path.insert(0, parent_dir)
+
+    from pipeline.verticals.registry import list_verticals
+    verticals = list_verticals()
+
+    print(f"\nAvailable verticals ({len(verticals)}):\n")
+    for v in verticals:
+        print(f"  {v['name']}")
+        print(f"    {v['display_name']}: {v['description']}")
+        print(f"    Classes: {', '.join(v['classes'])}")
+        print(f"    Imagery: {', '.join(v['imagery_sources'])}")
+        print()
 
 
 if __name__ == "__main__":

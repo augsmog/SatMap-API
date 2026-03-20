@@ -1,89 +1,98 @@
-# FairwayIQ Architecture
+# SatMap API Architecture
 
 ## System Overview
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                  React Native App (Expo)                 │
-│                                                          │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
-│  │ Profile   │ │Rangefinder│ │ AI Caddy │ │  Scoring  │  │
-│  │ & Bag     │ │ & Map     │ │  Chat    │ │ (ScoreSnap│  │
-│  └─────┬────┘ └─────┬────┘ └────┬─────┘ └─────┬─────┘  │
-│        │             │           │              │         │
-│  ┌─────┴─────────────┴───────────┴──────────────┴─────┐  │
-│  │            Context Store (Zustand)                  │  │
-│  │     Rebuilds 7-layer context every 2 seconds        │  │
-│  └──────────────────────┬──────────────────────────────┘  │
-│                         │                                  │
-│  ┌──────────────────────┴──────────────────────────────┐  │
-│  │              SQLite (expo-sqlite)                    │  │
-│  │    Player profile, courses, rounds, chat, weather   │  │
-│  └─────────────────────────────────────────────────────┘  │
-└─────────────────────────────┬───────────────────────────┘
-                              │ (when connected)
-                              ▼
+│                    API Clients                           │
+│   (Agriculture platforms, Insurance systems, Tax         │
+│    assessors, Solar installers, etc.)                    │
+└──────────────────────┬──────────────────────────────────┘
+                       │ REST API
+                       ▼
 ┌─────────────────────────────────────────────────────────┐
 │               Node.js + Express Backend                  │
 │                                                          │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
-│  │ Courses  │ │ AI Proxy │ │ Weather  │ │   Sync    │  │
-│  │ Pipeline │ │(Claude)  │ │  Proxy   │ │  Engine   │  │
+│  │ Projects │ │ Analysis │ │ Imagery  │ │ Verticals │  │
+│  │   CRUD   │ │   Jobs   │ │  Search  │ │ Registry  │  │
 │  └─────┬────┘ └─────┬────┘ └────┬─────┘ └─────┬─────┘  │
 │        │             │           │              │         │
 │  ┌─────┴─────────────┴───────────┴──────────────┴─────┐  │
 │  │        Supabase (PostgreSQL + PostGIS)              │  │
+│  │   api_keys, projects, analyses, results, metrics    │  │
 │  └────────────────────────────────────────────────────┘  │
 │                                                          │
 │  ┌────────────────────────────────────────────────────┐  │
 │  │           Cloudflare R2 CDN                        │  │
-│  │     Course packages + satellite tile cache         │  │
+│  │        Analysis results + tile cache               │  │
 │  └────────────────────────────────────────────────────┘  │
+└──────────────────────┬──────────────────────────────────┘
+                       │ subprocess (child_process.spawn)
+                       ▼
+┌─────────────────────────────────────────────────────────┐
+│              Python ML Pipeline                          │
+│                                                          │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │         Vertical Profile System                   │   │
+│  │  golf.py │ pool_detection.py │ agriculture.py     │   │
+│  └──────────────────────┬───────────────────────────┘   │
+│                         │                                │
+│  ┌─────────┐ ┌─────────┴─┐ ┌─────────┐ ┌───────────┐  │
+│  │ 01_Fetch│ │02_Segment │ │03_Label  │ │ 04_Eval   │  │
+│  │ Imagery │ │  (NDVI)   │ │ (OSM)    │ │ (IoU)     │  │
+│  └────┬────┘ └───────────┘ └──────────┘ └───────────┘  │
+│       │                                                  │
+│  ┌────┴─────────────────────────────────────────────┐   │
+│  │  Data Sources (free, no keys needed)              │   │
+│  │  NAIP (0.6m) │ Sentinel-2 (10m) │ USGS 3DEP     │   │
+│  │  OSM vectors  │ USDA CDL         │ FEMA NFHL     │   │
+│  └──────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
 ```
 
-## The 7-Layer Context Object
+## Vertical Profile System
 
-Every 2 seconds during an active round, the context store rebuilds:
+Each industry vertical plugs into the generic pipeline via a `VerticalProfile`:
 
-| Layer | Source | Offline? | What It Provides |
-|-------|--------|----------|------------------|
-| 1. GPS | Device location | Yes | Player lat/lon, accuracy |
-| 2. Course Data | Cached package in SQLite | Yes | Hole layout, hazards, green coords |
-| 3. Lie Detection | GPS + cached OSM polygons | Yes | fairway/rough/bunker/green/unknown |
-| 4. Weather | Cached forecast | Yes (stale) | Wind speed/dir, temp, precip |
-| 5. Player Profile | SQLite | Yes | Bag distances, handicap, preferences |
-| 6. Club Rec | On-device engine | Yes | Recommended club + reasoning |
-| 7. AI Chat | Claude API via server | **No** | Conversational advice |
+| Vertical | Class IDs | Imagery | Tile Size | Transfer From Golf |
+|----------|-----------|---------|-----------|-------------------|
+| Golf | fairway, green, bunker, water, tee | NAIP | 1500m | (base) |
+| Pool Detection | pool, building, patio, vegetation | NAIP | 500m | water hazard → pool |
+| Agriculture | field, boundary, water, building, tree | NAIP + Sentinel-2 | 3000m | fairway → field |
+| Insurance | building, roof, vegetation, flood | NAIP + Sentinel-1 | 500m | structure detection |
+| Solar | roof_facet, panel, shade, building | NAIP + LiDAR | 500m | building detection |
 
-## Data Flow: AI Caddy Chat
+## Data Flow: Analysis Job
 
-1. Player taps "Ask Caddy" and types question
-2. App snapshots current context object
-3. Request sent to `POST /api/chat` with context + question + history
-4. Server assembles system prompt from context (PRD 4.1)
-5. Server calls Claude Haiku, streams response back
-6. If offline: app shows structured fallback from Layer 6 (club rec + reasoning)
-
-## Offline-First Architecture
-
-- SQLite is the source of truth on device during a round
-- Course packages downloaded before round start
-- Satellite tiles cached locally per course
-- Weather cached at round start, refreshed every 15min when connected
-- Round data synced to server post-round when connected
-- ONLY AI chat requires connectivity
+1. Client sends `POST /api/analysis/run` with project_id, AOI polygon, and params
+2. Server creates analysis record (status: `queued`)
+3. Server spawns Python pipeline subprocess with `--vertical` flag
+4. Pipeline loads appropriate `VerticalProfile`
+5. Pipeline executes: fetch imagery → segment → label → evaluate → export GeoJSON
+6. Server stores results in `analysis_results` table (status: `completed`)
+7. Client polls `GET /api/analysis/:id` or receives webhook callback
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Mobile | React Native + Expo SDK 55 |
-| Maps | MapLibre GL Native |
-| State | Zustand |
-| Local DB | SQLite (expo-sqlite) |
 | Backend | Node.js + Express |
 | Server DB | Supabase (PostgreSQL + PostGIS) |
 | ORM | Drizzle |
-| AI | Claude API (Haiku) |
+| ML Pipeline | Python (rasterio, numpy, scikit-image) |
+| Satellite Data | NAIP, Sentinel-2 via Planetary Computer STAC |
+| AI | Claude API (analysis assistant) |
 | CDN | Cloudflare R2 |
+
+## Dependency Map (Vertical Build Order)
+
+```
+Golf Pipeline (SAM 2 + NAIP + LiDAR)
+├── Water Detection ──► Pool Detection (V3)  ──► Real Estate (V7)
+├── Building Detection ──► Insurance (V2) ──► Solar (V5) ──► Disaster (V10)
+├── Vegetation Segmentation ──► Agriculture (V1) ──► Carbon (V4)
+├── Terrain Modeling ──► Telecom (V9)
+├── Cart Path Detection ──► AV HD Maps (V8)
+└── Change Detection ──► Construction (V6) ──► Disaster (V10)
+```

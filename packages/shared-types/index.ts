@@ -1,67 +1,29 @@
 export type {
-  FairwayContext,
-  PlayerPosition,
-  SituationContext,
-  NearestHazard,
-  HazardType,
-  LieType,
-  LieSource,
-  LieContext,
-  WeatherContext,
-  WindRelative,
-  ClubRecommendation,
-  ClubAlternative,
-  GreenContext,
-  ScoringContext,
-  ActiveGameContext,
-} from './context';
-
-export type {
-  PlayerProfile,
-  PlayerPreferences,
-  Club,
-  ClubType,
-  ShotShape,
-  Trajectory,
-  Dispersion,
-  BagTemplate,
-} from './player';
-
-export type {
-  CoursePackage,
-  CourseMetadata,
-  CourseTier,
-  CourseHole,
-  TeePosition,
-  GreenCoordinates,
-  ElevationData,
-  GreenInfo,
-  Hazard,
-  LayupTarget,
-  ElevationWaypoint,
-  CoursePolygons,
   GeoJSONFeatureCollection,
   GeoJSONFeature,
-  WeatherCache,
-  HourlyForecast,
-} from './course';
+  GeoJSONGeometry,
+  GeoJSONPoint,
+  GeoJSONPolygon,
+  GeoJSONMultiPolygon,
+  GeoJSONLineString,
+  BBox,
+} from './geojson';
 
 export type {
-  Round,
-  RoundStatus,
-  HoleScore,
-  FairwayHit,
-  GameType,
-  GameConfig,
-  GameInstance,
-  GamePlayer,
-  GameResult,
-  PlayerStanding,
-  HoleDetail,
-  Settlement,
-  SettlementTransaction,
-  Contest,
-  Team,
-} from './scoring';
+  Project,
+  CreateProjectRequest,
+  VerticalName,
+} from './project';
 
-export { MVP_GAME_TYPES } from './scoring';
+export type {
+  Analysis,
+  AnalysisStatus,
+  AnalysisResult,
+  AnalysisMetrics,
+  RunAnalysisRequest,
+  RunAnalysisResponse,
+} from './analysis';
+
+export type {
+  VerticalConfig,
+} from './vertical';

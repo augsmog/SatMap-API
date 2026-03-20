@@ -1,10 +1,11 @@
-# CLAUDE.md — FairwayIQ
+# CLAUDE.md — SatMap API
 
 ## Build & Run
-- `cd app && npm start` — start Expo dev server
 - `cd server && npm run dev` — start backend dev server (port 3001)
 - `cd server && npm run typecheck` — TypeScript check
 - `cd server && npm test` — run backend tests
+- `cd pipeline && python run_pipeline.py --vertical golf --help` — pipeline help
+- `cd pipeline && python run_pipeline.py --vertical pool_detection --courses input.csv` — run pool detection
 
 ## Code Style
 - TypeScript strict mode, ESM modules only
@@ -14,12 +15,11 @@
 - Maximum function length: 50 lines. Extract helpers if exceeded.
 
 ## Architecture
-- **Monorepo:** `app/` (React Native/Expo), `server/` (Node/Express), `packages/shared-types/`
-- **Context Object** is the central data structure — rebuilt every 2 seconds from 7 layers during a round
-- **Offline-first:** SQLite is source of truth on device. Server is sync destination.
-- **State:** Zustand stores in `app/src/shared/store/`
-- **Maps:** MapLibre GL Native with offline tile support
-- **AI:** Claude API (Haiku) via server proxy at `/api/chat`
+- **Monorepo:** `server/` (Node/Express API), `pipeline/` (Python ML), `packages/shared-types/`
+- **API-first:** RESTful API serving geospatial analysis across multiple industry verticals
+- **Vertical Profile System:** Each vertical (golf, pool detection, agriculture, etc.) provides its own config, class definitions, and processing rules via a pluggable profile
+- **Pipeline:** Python subprocess spawned by server — fetch imagery → segment → label → evaluate → export GeoJSON
+- **Async jobs:** Analysis requests return job IDs; clients poll or receive webhooks
 
 ## Module Boundary Rules
 - Each feature lives in `src/features/{name}/` with its own types, components, and logic
@@ -29,7 +29,6 @@
 
 ## Database Rules
 - NEVER modify schema directly. Always create a numbered migration file.
-- SQLite migrations in `app/src/shared/db/migrations/`
 - PostgreSQL migrations via Drizzle in `server/src/shared/db/migrations/`
 - EVERY migration must be reversible (include both up and down).
 
@@ -38,9 +37,11 @@
 - All secrets in env vars, never in code.
 
 ## Key Files
-- `packages/shared-types/context.ts` — The Context Object type definition
-- `app/src/shared/store/context-store.ts` — 2-second context rebuild loop
-- `app/src/shared/utils/geo.ts` — Haversine, polygon intersection, distance calcs
-- `PRD-FairwayIQ-v2.md` — Full product spec (refer to specific sections)
+- `packages/shared-types/` — Shared TypeScript type definitions
+- `pipeline/verticals/base.py` — Abstract VerticalProfile base class
+- `pipeline/config.py` — Pipeline configuration (vertical-agnostic)
+- `pipeline/run_pipeline.py` — Pipeline orchestrator
+- `pipeline/utils/geo.py` — Geospatial utilities
+- `autumn8me-geospatial-prd.md` — Full platform PRD (10 verticals)
 
 @docs/ARCHITECTURE.md

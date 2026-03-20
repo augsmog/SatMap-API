@@ -1,9 +1,10 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
-import aiProxyRouter from './features/ai-proxy/route.js';
-import coursesRouter from './features/courses/route.js';
-import weatherRouter from './features/weather/route.js';
+import { projectsRouter } from './features/projects/index.js';
+import { analysisRouter } from './features/analysis/index.js';
+import { imageryRouter } from './features/imagery/index.js';
+import { verticalsRouter } from './features/verticals/index.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -17,16 +18,14 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Feature routes
-app.use('/api/chat', aiProxyRouter);
-app.use('/api/weather', weatherRouter);
-
-app.use('/api/courses', coursesRouter);
-// TODO: Wire these as they're built
-// app.use('/api/rounds', syncRouter);
+// API routes
+app.use('/api/projects', projectsRouter);
+app.use('/api/analysis', analysisRouter);
+app.use('/api/imagery', imageryRouter);
+app.use('/api/verticals', verticalsRouter);
 
 app.listen(PORT, () => {
-  console.log(`FairwayIQ server running on port ${PORT}`);
+  console.log(`SatMap API server running on port ${PORT}`);
 });
 
 export default app;

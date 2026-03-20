@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satellite ML Market Opportunities - Beyond Golf Course Mapping</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --accent: #2b6cb0;
+    --green: #276749;
+    --orange: #c05621;
+    --red: #c53030;
+    --gray: #4a5568;
+    --light: #f7fafc;
+    --border: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #2d3748; line-height: 1.6; background: #fff; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 32px; }
+
+  /* Cover */
+  .cover { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; padding: 80px 40px; text-align: center; margin: -40px -32px 48px; }
+  .cover h1 { font-size: 2.4em; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .cover .subtitle { font-size: 1.2em; opacity: 0.9; margin-bottom: 8px; }
+  .cover .date { opacity: 0.7; font-size: 0.95em; }
+
+  h2 { color: var(--primary); font-size: 1.6em; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+  h3 { color: var(--accent); font-size: 1.25em; margin: 28px 0 12px; }
+  h4 { color: var(--gray); font-size: 1.05em; margin: 20px 0 8px; }
+  p { margin-bottom: 12px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.92em; }
+  th { background: var(--primary); color: white; text-align: left; padding: 10px 12px; font-weight: 600; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) { background: var(--light); }
+
+  /* Cards */
+  .opportunity-card { border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin: 20px 0; background: var(--light); }
+  .opportunity-card h3 { margin-top: 0; }
+
+  /* Tier badges */
+  .tier { display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 0.82em; font-weight: 600; margin-left: 8px; }
+  .tier-1 { background: #c6f6d5; color: var(--green); }
+  .tier-2 { background: #fefcbf; color: var(--orange); }
+  .tier-3 { background: #fed7d7; color: var(--red); }
+
+  /* Score grid */
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 12px 0; }
+  .score-item { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px; text-align: center; }
+  .score-item .label { font-size: 0.8em; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .score-item .value { font-size: 1.4em; font-weight: 700; color: var(--primary); }
+
+  /* Summary box */
+  .summary-box { background: #ebf8ff; border-left: 4px solid var(--accent); padding: 16px 20px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .key-insight { background: #fffbeb; border-left: 4px solid var(--orange); padding: 16px 20px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+
+  ul { margin: 8px 0 16px 24px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--primary); }
+
+  .toc { background: var(--light); padding: 24px 32px; border-radius: 8px; margin-bottom: 32px; }
+  .toc h3 { margin-top: 0; }
+  .toc ol { margin-left: 20px; }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+  .competitor-table td:first-child { font-weight: 600; white-space: nowrap; }
+
+  .transfer-bar { height: 8px; border-radius: 4px; background: #e2e8f0; margin: 4px 0 8px; }
+  .transfer-fill { height: 100%; border-radius: 4px; }
+  .transfer-high { background: var(--green); }
+  .transfer-med { background: var(--orange); }
+  .transfer-low { background: var(--red); }
+
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--gray); font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="cover">
+  <h1>Beyond Golf Courses</h1>
+  <div class="subtitle">Market Opportunities for ML-Powered Satellite & Aerial Image Analysis</div>
+  <div class="date">Strategy Research Report &mdash; March 2026</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="summary-box">
+  <strong>Executive Summary:</strong> A golf course ML pipeline that segments green spaces, water bodies, terrain contours, structures, paths, and boundaries from satellite imagery has direct transferability to a $100B+ addressable market across 15+ industries. The highest-value near-term opportunities are <strong>agriculture</strong> (excellent technical fit, $2.3B market by 2032), <strong>insurance property risk</strong> (large revenue per customer, $23B+ insurtech market), and <strong>carbon credit verification</strong> (fastest growing at 18-26% CAGR). Several "blue ocean" niches &mdash; swimming pool tax detection, illegal dumping, supply chain monitoring &mdash; offer low competition and high differentiation.
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+  <li><a href="#ecosystem">Satellite Imagery Ecosystem & Pricing</a></li>
+  <li><a href="#tier1">Tier 1 Opportunities (Strongest Fit, Largest Markets)</a></li>
+  <li><a href="#tier2">Tier 2 Opportunities (Good Fit, Solid Markets)</a></li>
+  <li><a href="#tier3">Tier 3 Opportunities (Partial Fit or Niche)</a></li>
+  <li><a href="#creative">Creative / Blue Ocean Opportunities</a></li>
+  <li><a href="#transfer">Technical Transfer Analysis</a></li>
+  <li><a href="#ranking">Opportunity Ranking Matrix</a></li>
+  <li><a href="#strategy">Recommended Go-to-Market Strategy</a></li>
+</ol>
+</div>
+
+<!-- 1. ECOSYSTEM -->
+<h2 id="ecosystem">1. Satellite Imagery Ecosystem & Pricing</h2>
+
+<p>The entire strategy depends on cost-effective access to satellite imagery. Here is the current landscape:</p>
+
+<h3>Imagery Providers</h3>
+<table>
+  <tr><th>Provider</th><th>Resolution</th><th>Revisit</th><th>Pricing</th><th>Best For</th></tr>
+  <tr><td><strong>Sentinel-2</strong> (ESA)</td><td>10m</td><td>1.4 days</td><td>Free</td><td>Agriculture, environment, prototyping</td></tr>
+  <tr><td><strong>Landsat</strong> (USGS)</td><td>30m</td><td>16 days</td><td>Free</td><td>Historical analysis, environmental</td></tr>
+  <tr><td><strong>Planet Labs</strong></td><td>3-5m</td><td>Daily</td><td>$15-50/km&sup2;</td><td>Agriculture, change detection</td></tr>
+  <tr><td><strong>Vantor</strong> (ex-Maxar)</td><td>30cm</td><td>Days</td><td>$15-60/km&sup2;</td><td>Property, infrastructure, defense</td></tr>
+  <tr><td><strong>Airbus</strong> (Pl&eacute;iades)</td><td>30-50cm</td><td>Days</td><td>$15-50/km&sup2;</td><td>Urban, property, precision work</td></tr>
+  <tr><td><strong>Nearmap</strong></td><td>&lt;5cm (aerial)</td><td>2-3x/year</td><td>Subscription</td><td>Insurance, real estate, solar</td></tr>
+  <tr><td><strong>Pixxel</strong></td><td>Hyperspectral</td><td>24hr</td><td>Custom</td><td>Mining, agriculture, environment</td></tr>
+</table>
+
+<h3>Overall Market Context</h3>
+<div class="score-grid">
+  <div class="score-item"><div class="label">Geospatial Analytics</div><div class="value">$117B</div><div class="label">2026 Market</div></div>
+  <div class="score-item"><div class="label">Earth Observation</div><div class="value">$10B</div><div class="label">2026 Satellites</div></div>
+  <div class="score-item"><div class="label">Market CAGR</div><div class="value">13-19%</div><div class="label">Annual Growth</div></div>
+  <div class="score-item"><div class="label">VC Funding</div><div class="value">$6B+/yr</div><div class="label">Spacetech Annual</div></div>
+</div>
+
+<div class="key-insight">
+  <strong>Key Trend:</strong> The industry is shifting from selling raw imagery ($/km&sup2;) to selling insights-as-a-service ($/property, $/acre, $/report). This is exactly the business model we'd pursue &mdash; buying commodity imagery and selling domain-specific intelligence via API/SaaS.
+</div>
+
+<!-- 2. TIER 1 -->
+<h2 id="tier1">2. Tier 1 Opportunities <span class="tier tier-1">Strongest Fit</span></h2>
+
+<!-- AGRICULTURE -->
+<div class="opportunity-card">
+<h3>2.1 Agriculture / Precision Farming</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Market Size (2026)</div><div class="value">$1.0B</div></div>
+  <div class="score-item"><div class="label">Growing To (2032)</div><div class="value">$2.3B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">15.2%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">90%</div></div>
+</div>
+
+<div class="transfer-bar"><div class="transfer-fill transfer-high" style="width:90%"></div></div>
+
+<h4>Why This Is #1</h4>
+<p>Golf course turfgrass monitoring and agricultural crop monitoring are nearly identical problems. Both use NDVI, EVI, and water stress indices on multispectral imagery to classify vegetation health. Field boundaries map directly to fairway/rough boundaries. Water body detection is identical. Even the resolution requirements align &mdash; both work well at 3-10m.</p>
+
+<h4>Features to Extract</h4>
+<ul>
+  <li><strong>Crop health indices</strong> &mdash; NDVI, EVI, NDWI (identical to turf health monitoring)</li>
+  <li><strong>Field boundary detection</strong> &mdash; automated delineation achieving 0.975 IoU with deep learning</li>
+  <li><strong>Irrigation pattern mapping</strong> &mdash; water distribution visible in NIR bands</li>
+  <li><strong>Weed/disease detection</strong> &mdash; spectral anomalies in vegetation</li>
+  <li><strong>Yield prediction</strong> &mdash; temporal NDVI curves correlated to harvest</li>
+</ul>
+
+<h4>Customers & Revenue</h4>
+<ul>
+  <li><strong>Farmers / cooperatives</strong> &mdash; $500-2K/year subscription per farm</li>
+  <li><strong>Crop insurance companies</strong> &mdash; per-acre monitoring for underwriting/claims ($5-15/acre)</li>
+  <li><strong>Agribusinesses / input suppliers</strong> &mdash; precision application guidance</li>
+  <li><strong>Government ag departments</strong> &mdash; subsidy compliance monitoring</li>
+</ul>
+
+<h4>Key Competitors</h4>
+<table class="competitor-table">
+  <tr><th>Company</th><th>Model</th><th>Pricing</th></tr>
+  <tr><td>Planet Labs</td><td>Satellite + analytics</td><td>Subscription, custom</td></tr>
+  <tr><td>Descartes Labs</td><td>AI-as-a-Service</td><td>Enterprise custom</td></tr>
+  <tr><td>OneSoil Pro</td><td>Web SaaS on Planet imagery</td><td>Subscription</td></tr>
+  <tr><td>Taranis</td><td>Full-season monitoring</td><td>Annual per-acre</td></tr>
+  <tr><td>DigiFarm</td><td>Field boundaries + monitoring</td><td>&euro;0.03/hectare/year</td></tr>
+  <tr><td>Agromonitoring</td><td>API-first satellite data</td><td>Area-based subscription</td></tr>
+</table>
+
+<h4>Technical Gap</h4>
+<p>Minimal. Need 2-5K labeled examples per crop type for disease/pest signatures. Existing public datasets (PlantVillage) cover many crops. Can use free Sentinel-2 data for development. <strong>Time to market: 3-6 months from golf base.</strong></p>
+
+<h4>API Pricing Model</h4>
+<p>Per-hectare/year subscription ($0.03-0.50/hectare) or per-farm annual subscription ($500-2K). API calls for field boundary detection priced per request.</p>
+</div>
+
+<!-- INSURANCE -->
+<div class="opportunity-card">
+<h3>2.2 Insurance / Property Risk Assessment</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Insurtech Market</div><div class="value">$23.5B</div></div>
+  <div class="score-item"><div class="label">Growing To (2034)</div><div class="value">$133B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">24.1%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">60%</div></div>
+</div>
+
+<div class="transfer-bar"><div class="transfer-fill transfer-med" style="width:60%"></div></div>
+
+<h4>Why This Is High-Value</h4>
+<p>Insurance companies will pay $30-100 per property for automated risk assessment. Cape Analytics (acquired by Moody's, Jan 2025) is approved for ratemaking in 40 states and used by 50% of top US carriers. The per-property pricing model means enormous revenue potential even with moderate volume.</p>
+
+<h4>Features to Extract</h4>
+<ul>
+  <li><strong>Roof condition rating</strong> &mdash; age, material, damage (the gold standard product)</li>
+  <li><strong>Property characteristics</strong> &mdash; 140+ features: pools, solar panels, decks, vegetation encroachment</li>
+  <li><strong>Wildfire risk</strong> &mdash; vegetation proximity, defensible space, terrain</li>
+  <li><strong>Flood exposure</strong> &mdash; proximity to water, elevation, impervious surfaces</li>
+  <li><strong>Hail/storm damage</strong> &mdash; post-event damage detection from before/after imagery</li>
+</ul>
+
+<h4>Customers & Revenue</h4>
+<ul>
+  <li><strong>P&C carriers</strong> &mdash; per-property risk scoring ($30-100/property) or per-policy ($1-5/policy at scale)</li>
+  <li><strong>Reinsurers</strong> &mdash; portfolio-level risk assessment</li>
+  <li><strong>Claims adjusters</strong> &mdash; automated damage validation (reduces ground inspections 90%)</li>
+  <li><strong>Mortgage lenders</strong> &mdash; property condition at origination</li>
+</ul>
+
+<h4>Key Competitors</h4>
+<table class="competitor-table">
+  <tr><th>Company</th><th>Model</th><th>Pricing</th></tr>
+  <tr><td>Cape Analytics (Moody's)</td><td>AI roof scoring</td><td>Per-property reports</td></tr>
+  <tr><td>ZestyAI</td><td>Peril-specific risk models</td><td>Per-property; 10X ROI claimed</td></tr>
+  <tr><td>Betterview (Nearmap)</td><td>130+ feature detection</td><td>Per-property subscription</td></tr>
+  <tr><td>EagleView</td><td>Drone + aerial database</td><td>$33-87/residential report</td></tr>
+</table>
+
+<h4>Technical Gap</h4>
+<p>Significant. Need 20-50K labeled property images for roof condition, damage patterns, and property features. Requires 0.3-0.5m resolution (commercial imagery required). Building/structure detection transfers from golf; roof-specific analysis is new. <strong>Time to market: 9-15 months.</strong></p>
+</div>
+
+<!-- CARBON / ENVIRONMENTAL -->
+<div class="opportunity-card">
+<h3>2.3 Carbon Credit Verification / Environmental Monitoring</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Carbon Verification</div><div class="value">$20.3B</div></div>
+  <div class="score-item"><div class="label">Growing To (2032)</div><div class="value">$103B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">26.2%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">75%</div></div>
+</div>
+
+<div class="transfer-bar"><div class="transfer-fill transfer-high" style="width:75%"></div></div>
+
+<h4>Why This Is Explosive Growth</h4>
+<p>Carbon credit verification is the fastest-growing segment in geospatial analytics. Corporations need satellite-verified proof that carbon offset projects are real. The market has infrastructure gaps that ML can fill. Golf course vegetation monitoring maps directly to forest health assessment, and water body detection supports wetland carbon projects.</p>
+
+<h4>Features to Extract</h4>
+<ul>
+  <li><strong>Forest cover change</strong> &mdash; deforestation/reforestation detection from NDVI time series</li>
+  <li><strong>Carbon stock estimation</strong> &mdash; tree crown morphology from satellite</li>
+  <li><strong>Wetland extent mapping</strong> &mdash; water body classification (permanent, seasonal, tidal)</li>
+  <li><strong>Coastal erosion</strong> &mdash; shoreline change vectors from temporal imagery</li>
+  <li><strong>Land use classification</strong> &mdash; 92% accuracy with DeepLabV3+ on satellite data</li>
+</ul>
+
+<h4>Customers & Revenue</h4>
+<ul>
+  <li><strong>Carbon project developers</strong> &mdash; baseline + monitoring ($5K-50K/project + $2K-20K/year)</li>
+  <li><strong>Carbon credit registries</strong> (Verra, Gold Standard) &mdash; verification platform</li>
+  <li><strong>ESG compliance teams</strong> &mdash; corporate carbon reporting</li>
+  <li><strong>Financial institutions</strong> &mdash; ESG investment due diligence</li>
+</ul>
+
+<h4>Key Competitors</h4>
+<table class="competitor-table">
+  <tr><th>Company</th><th>Model</th><th>Status</th></tr>
+  <tr><td>Pachama (Carbon Direct)</td><td>Satellite + ML + LiDAR</td><td>Acquired 2024; commission-based</td></tr>
+  <tr><td>NCX</td><td>AI "Basemap" for forest carbon</td><td>No upfront cost; commission model</td></tr>
+  <tr><td>Global Forest Watch</td><td>Free deforestation alerts</td><td>Open source (GLAD/RADD)</td></tr>
+  <tr><td>Planet Labs</td><td>Tropical Forest Observatory</td><td>~$180/month subscription</td></tr>
+</table>
+
+<h4>Technical Gap</h4>
+<p>Moderate. Vegetation classification transfers well. Need temporal stacking for change detection (golf is single-epoch), LiDAR integration for biomass estimation, and SAR processing for wetland dynamics. Can use free Sentinel-2 + Landsat. <strong>Time to market: 6-12 months.</strong></p>
+</div>
+
+<!-- TIER 2 -->
+<h2 id="tier2">3. Tier 2 Opportunities <span class="tier tier-2">Good Fit</span></h2>
+
+<!-- REAL ESTATE -->
+<div class="opportunity-card">
+<h3>3.1 Real Estate / PropTech</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">PropTech Market</div><div class="value">$44.6B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">11.9%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">55%</div></div>
+  <div class="score-item"><div class="label">Time to Market</div><div class="value">9-12 mo</div></div>
+</div>
+
+<p><strong>Use case:</strong> Automated property boundary detection, lot size verification, amenity mapping (pools, courts, structures), building footprint extraction, and valuation inputs from aerial imagery.</p>
+<p><strong>Customers:</strong> County assessors, appraisers, real estate platforms, title companies, mortgage originators.</p>
+<p><strong>Revenue model:</strong> Per-property API ($10-50/appraisal) or platform subscription ($500-5K/month).</p>
+<p><strong>Competitors:</strong> CoreLogic (market leader, 156M+ parcels), Zillow, EagleView, Nearmap.</p>
+<p><strong>Transfer:</strong> Structure detection, boundary delineation, and water/green space mapping transfer well. Amenity detection (pools, decks) and legal boundary precision require additional training (5-15K examples).</p>
+</div>
+
+<!-- SOLAR -->
+<div class="opportunity-card">
+<h3>3.2 Solar Energy Assessment</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Solar SaaS Market</div><div class="value">$8.4B</div></div>
+  <div class="score-item"><div class="label">Growing To (2033)</div><div class="value">$25.7B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">~13%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">45%</div></div>
+</div>
+
+<p><strong>Use case:</strong> Rooftop solar potential assessment: roof area/facet detection, pitch/orientation, shading analysis, obstruction detection, existing panel identification.</p>
+<p><strong>Customers:</strong> Solar installers ($2,640-6K/year per seat), financing companies, utilities, homeowners.</p>
+<p><strong>Competitors:</strong> Aurora Solar ($159-259/user/month), Google Solar API (100K free calls/month), HelioScope ($95/user/month), Nearmap ($8 AUD/site).</p>
+<p><strong>Transfer:</strong> Building detection transfers; roof geometry (3D pitch/orientation) is a significant new domain. Shading analysis requires LiDAR or stereo processing not typical in golf work.</p>
+</div>
+
+<!-- CONSTRUCTION -->
+<div class="opportunity-card">
+<h3>3.3 Construction / Site Monitoring</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Market (2025)</div><div class="value">$2.4B</div></div>
+  <div class="score-item"><div class="label">Growing To (2030)</div><div class="value">$5.1B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">16%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">50%</div></div>
+</div>
+
+<p><strong>Use case:</strong> Earthwork volume measurement (cut/fill with 3cm accuracy), site progress tracking, equipment identification, grading verification, stockpile measurement.</p>
+<p><strong>Customers:</strong> General contractors, developers, DOTs, civil engineers. Pricing: DroneDeploy $299-499/month; OpenSpace $10K minimum.</p>
+<p><strong>Transfer:</strong> 2D segmentation transfers; 3D volumetric analysis is new. Requires photogrammetry pipeline and temporal change detection. Competitive market dominated by drone-first companies.</p>
+</div>
+
+<!-- DISASTER -->
+<div class="opportunity-card">
+<h3>3.4 Emergency Services / Disaster Response</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Imagery Analytics</div><div class="value">$12.2B</div></div>
+  <div class="score-item"><div class="label">Growing To (2035)</div><div class="value">$73.4B</div></div>
+  <div class="score-item"><div class="label">CAGR</div><div class="value">20.2%</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">55%</div></div>
+</div>
+
+<p><strong>Use case:</strong> Post-disaster damage assessment (hurricane, wildfire, flood), wildfire detection (97.1% F1-score with XGBoost), evacuation route planning, search/rescue coordination.</p>
+<p><strong>Customers:</strong> FEMA (satellite assessments reduce ground inspection costs 90%), insurance companies, state emergency agencies, disaster relief organizations.</p>
+<p><strong>Competitors:</strong> Maxar/Vantor (30cm, 15 revisits/day), Planet Labs, ICEYE (SAR flood mapping).</p>
+<p><strong>Transfer:</strong> Vegetation classification for wildfire risk, water detection for flooding, building detection for damage assessment. Change detection (before/after) requires temporal capabilities. Government procurement cycles are long.</p>
+</div>
+
+<!-- URBAN PLANNING -->
+<div class="opportunity-card">
+<h3>3.5 Urban Planning / Smart Cities</h3>
+
+<div class="score-grid">
+  <div class="score-item"><div class="label">Smart Cities</div><div class="value">$1.96T</div></div>
+  <div class="score-item"><div class="label">Satellite Data Services</div><div class="value">$12.1B</div></div>
+  <div class="score-item"><div class="label">Tech Transfer</div><div class="value">65%</div></div>
+  <div class="score-item"><div class="label">Time to Market</div><div class="value">6-12 mo</div></div>
+</div>
+
+<p><strong>Use case:</strong> Green space mapping (NDVI), impervious surface detection, parking lot analysis, urban heat island monitoring, building footprint extraction.</p>
+<p><strong>Customers:</strong> Municipalities, government agencies, urban planners, transportation departments. Enterprise custom pricing.</p>
+<p><strong>Competitors:</strong> SpaceKnow, Orbital Insight (acquired by Privateer 2024), Descartes Labs, Google Earth Engine.</p>
+<p><strong>Transfer:</strong> Green space segmentation, water body detection, terrain mapping all transfer directly. Urban scenes are more complex/heterogeneous than golf courses.</p>
+</div>
+
+<!-- TIER 3 -->
+<h2 id="tier3">4. Tier 3 Opportunities <span class="tier tier-3">Partial Fit / Niche</span></h2>
+
+<div class="two-col">
+<div class="opportunity-card">
+<h3>Mining / Natural Resources</h3>
+<p><strong>Market:</strong> Growing sub-sector (Planet Labs, Satellogic target mining)</p>
+<p><strong>Use:</strong> Stockpile volumes, pit progression, tailings dam monitoring, revegetation tracking</p>
+<p><strong>Transfer:</strong> Water detection and vegetation mapping transfer; SAR processing and Shape-from-Shading are new domains</p>
+<p><strong>Gap:</strong> Time-series analysis, radar processing, environmental compliance integration</p>
+</div>
+
+<div class="opportunity-card">
+<h3>Telecom / Network Planning</h3>
+<p><strong>Market:</strong> Embedded in 5G deployment (no standalone market size)</p>
+<p><strong>Use:</strong> Line-of-sight analysis, building/tree extraction for RF planning, 5G small cell placement</p>
+<p><strong>Transfer:</strong> Building and vegetation extraction transfer; RF propagation simulation is physics-based, not pure ML</p>
+<p><strong>Gap:</strong> 3D elevation models, electromagnetic simulation, domain-specific consulting model</p>
+</div>
+
+<div class="opportunity-card">
+<h3>HD Mapping / Autonomous Vehicles</h3>
+<p><strong>Market:</strong> $1.1B (2025) to $2.2-66B (2032-35)</p>
+<p><strong>Use:</strong> Road features, signs, hydrants, poles, lane markings</p>
+<p><strong>Transfer:</strong> Weak. Small objects (hydrants ~0.3m) below satellite resolution. Requires mobile mapping, multi-sensor fusion. Architecture reusable but domain very different</p>
+<p><strong>Gap:</strong> Entirely different data capture (ground-level), cm-level precision required</p>
+</div>
+
+<div class="opportunity-card">
+<h3>Sports / Recreation</h3>
+<p><strong>Market:</strong> Niche (ski resorts, trails, parks)</p>
+<p><strong>Use:</strong> Trail mapping, snow coverage, terrain classification, facility boundaries</p>
+<p><strong>Transfer:</strong> Strong technical fit; limited market size. Same vegetation, terrain, water detection applies</p>
+<p><strong>Gap:</strong> Snow/ice classification, seasonal monitoring. Low willingness-to-pay from customers</p>
+</div>
+
+<div class="opportunity-card">
+<h3>Water Utilities</h3>
+<p><strong>Use:</strong> Reservoir monitoring (98.7% accuracy), leak detection (80% hit rate, 6.1 leaks/day vs 1.76 acoustic), impervious surface mapping</p>
+<p><strong>Transfer:</strong> Water body detection is core competency. Infrastructure detection requires additional training</p>
+<p><strong>Gap:</strong> L-band radar for leak detection, thermal infrared integration</p>
+</div>
+
+<div class="opportunity-card">
+<h3>Retail / CRE Analytics</h3>
+<p><strong>Market:</strong> $420M (2024) to $1.4B (2033)</p>
+<p><strong>Use:</strong> Parking lot occupancy, site selection, foot traffic proxies</p>
+<p><strong>Transfer:</strong> Object detection (cars in lots). Orbital Insight monitors 33,848 stores from 1.5M+ daily satellite images. Hedge funds pay premium for pre-earnings signals</p>
+<p><strong>Gap:</strong> Temporal high-frequency monitoring, financial data integration</p>
+</div>
+</div>
+
+<!-- CREATIVE OPPORTUNITIES -->
+<h2 id="creative">5. Creative / Blue Ocean Opportunities</h2>
+
+<div class="key-insight">
+<strong>The Fire Hydrant Energy:</strong> These are unexpected, low-competition applications of the same core technology. Several have been validated in production with measurable ROI.
+</div>
+
+<div class="opportunity-card">
+<h3>5.1 Swimming Pool Detection for Tax Assessment</h3>
+<p><strong>Status:</strong> Proven in production. France's tax office (using Capgemini + Google) detected undeclared pools and recovered significant tax revenue. ArcGIS ships a pretrained pool detection model for the US.</p>
+<p><strong>Tech:</strong> YOLO v8 / Faster R-CNN on 0.3-0.5m imagery. 85% precision, 80% recall.</p>
+<p><strong>Customers:</strong> County tax assessor offices, municipalities, property assessment companies.</p>
+<p><strong>Transfer:</strong> Object detection transfers directly from golf feature segmentation. Water body detection is core capability. <strong>Time to market: 2-4 months.</strong></p>
+<p><strong>Revenue:</strong> Per-parcel analysis ($0.50-2/property) at county scale = significant aggregate revenue.</p>
+<p><strong>Moat:</strong> Low barrier to entry, but first-mover with government contracts creates sticky relationships.</p>
+</div>
+
+<div class="opportunity-card">
+<h3>5.2 Illegal Dumping Detection</h3>
+<p><strong>Status:</strong> Academic validation. 90%+ detection accuracy, 98.6%+ classification accuracy. Reduced investigation time by 96.8% vs manual; identified ~1,000 dumpsites across 28 cities.</p>
+<p><strong>Tech:</strong> Deep CNNs on high-res satellite images. AerialWaste dataset (3,478 positive + 6,956 negative examples) publicly available.</p>
+<p><strong>Customers:</strong> Environmental protection agencies, municipal waste departments, land remediation companies.</p>
+<p><strong>Transfer:</strong> Terrain classification and change detection transfer. Spectral signatures of waste vs natural land. <strong>Time to market: 4-6 months.</strong></p>
+</div>
+
+<div class="opportunity-card">
+<h3>5.3 Illegal Construction Detection</h3>
+<p><strong>Status:</strong> Deployed by Airbus for dam hazard zones. U-Net / GoogLeNet segmentation + cadastral map comparison. 75% accuracy.</p>
+<p><strong>Customers:</strong> Municipal building departments, zoning enforcement, environmental compliance agencies.</p>
+<p><strong>Transfer:</strong> Building/structure detection is directly applicable. Multi-temporal comparison for new construction. <strong>Time to market: 4-8 months.</strong></p>
+</div>
+
+<div class="opportunity-card">
+<h3>5.4 Supply Chain Monitoring (Port / Container Counting)</h3>
+<p><strong>Status:</strong> Production-grade. Satellogic monitors ports with AI, 90% container counting accuracy. Hedge funds use this for commodity trading signals.</p>
+<p><strong>Customers:</strong> Hedge funds, logistics companies (Flexport, project44), commodity traders, trade finance.</p>
+<p><strong>Revenue:</strong> Alternative data subscriptions to financial firms = $50K-500K+/year per client.</p>
+<p><strong>Transfer:</strong> Object detection architecture transfers; ship/container training data needed. <strong>Time to market: 6-9 months.</strong></p>
+</div>
+
+<div class="opportunity-card">
+<h3>5.5 Economic Activity Indices</h3>
+<p><strong>Status:</strong> SpaceKnow's China Satellite Manufacturing Index monitors 6,000+ industrial sites. 78% of hedge funds integrate alternative data.</p>
+<p><strong>Use:</strong> Night-time lighting as economic proxy, parking lot occupancy for retail earnings prediction (4-5% returns within 3 days of announcements), industrial activity monitoring.</p>
+<p><strong>Customers:</strong> Hedge funds, quant funds, PE due diligence teams.</p>
+<p><strong>Revenue:</strong> Premium alternative data feeds ($100K-1M+/year per institutional client).</p>
+</div>
+
+<div class="opportunity-card">
+<h3>5.6 Billboard / OOH Advertising Measurement</h3>
+<p><strong>Status:</strong> Emerging. Billups uses satellite imagery for OOH media assessment. MetricOOH counts vehicles in 3,500 sq mi zones.</p>
+<p><strong>Customers:</strong> Advertising agencies, billboard operators, brands.</p>
+<p><strong>Transfer:</strong> Object detection for billboards, vehicle counting for traffic estimation.</p>
+</div>
+
+<!-- TRANSFER ANALYSIS -->
+<h2 id="transfer">6. Technical Transfer Analysis</h2>
+
+<h3>What Our Golf Course Pipeline Already Does</h3>
+<table>
+  <tr><th>Capability</th><th>Golf Application</th><th>Directly Transfers To</th></tr>
+  <tr><td>Vegetation segmentation (NDVI)</td><td>Fairways, greens, rough</td><td>Agriculture (crops), Carbon (forest), Urban (green space), Mining (revegetation)</td></tr>
+  <tr><td>Water body detection</td><td>Ponds, streams, bunkers</td><td>All sectors: flooding, wetlands, reservoirs, pools</td></tr>
+  <tr><td>Structure detection</td><td>Clubhouses, maintenance buildings</td><td>Insurance (property), Real estate, Construction, Urban</td></tr>
+  <tr><td>Path/linear feature extraction</td><td>Cart paths, roads</td><td>Urban (road networks), Construction (access routes)</td></tr>
+  <tr><td>Boundary delineation</td><td>Course boundaries, holes</td><td>Agriculture (field boundaries), Real estate (parcels)</td></tr>
+  <tr><td>Terrain classification</td><td>Sand, grass, water, hardscape</td><td>Mining (materials), Environmental (land cover), Construction (grading)</td></tr>
+</table>
+
+<h3>What We'd Need to Add Per Domain</h3>
+<table>
+  <tr><th>Domain</th><th>New Capability</th><th>Training Data Needed</th><th>Effort</th></tr>
+  <tr><td>Agriculture</td><td>Crop-specific signatures, disease detection</td><td>2-5K examples/crop</td><td>Low</td></tr>
+  <tr><td>Insurance</td><td>Roof condition, damage patterns, 140+ property features</td><td>20-50K labeled properties</td><td>High</td></tr>
+  <tr><td>Carbon/Environment</td><td>Temporal stacking, biomass estimation, SAR processing</td><td>Existing public datasets</td><td>Medium</td></tr>
+  <tr><td>Real Estate</td><td>Amenity detection (pools, decks), cadastral precision</td><td>5-15K labeled properties</td><td>Medium</td></tr>
+  <tr><td>Solar</td><td>3D roof geometry, shading analysis</td><td>LiDAR training data</td><td>High</td></tr>
+  <tr><td>Construction</td><td>3D volumetrics, temporal change detection</td><td>Photogrammetry pipeline</td><td>High</td></tr>
+  <tr><td>Pool/Illegal Detection</td><td>Object detection fine-tuning</td><td>3-5K examples</td><td>Low</td></tr>
+</table>
+
+<h3>ML Architecture Recommendations</h3>
+<p>The current satellite ML state-of-the-art centers on U-Net variants (Attention U-Net, U-Net++) for segmentation and YOLO/Faster R-CNN for object detection. A key 2025 finding: ImageNet pretrained weights perform as well as satellite-specific pretraining for transfer learning, meaning our golf course models built on standard architectures will transfer effectively.</p>
+
+<!-- RANKING MATRIX -->
+<h2 id="ranking">7. Opportunity Ranking Matrix</h2>
+
+<table>
+  <tr>
+    <th>Opportunity</th>
+    <th>Market Size</th>
+    <th>Tech Transfer</th>
+    <th>Time to Market</th>
+    <th>Revenue/Customer</th>
+    <th>Competition</th>
+    <th>Moat</th>
+    <th>Overall</th>
+  </tr>
+  <tr>
+    <td><strong>Agriculture</strong></td>
+    <td>$2.3B</td><td>90%</td><td>3-6 mo</td><td>Medium</td><td>High</td><td>Medium</td>
+    <td style="background:#c6f6d5;font-weight:bold;text-align:center">A</td>
+  </tr>
+  <tr>
+    <td><strong>Insurance</strong></td>
+    <td>$23B+</td><td>60%</td><td>9-15 mo</td><td>Very High</td><td>High</td><td>High</td>
+    <td style="background:#c6f6d5;font-weight:bold;text-align:center">A</td>
+  </tr>
+  <tr>
+    <td><strong>Carbon Verification</strong></td>
+    <td>$20B+</td><td>75%</td><td>6-12 mo</td><td>High</td><td>Medium</td><td>Medium</td>
+    <td style="background:#c6f6d5;font-weight:bold;text-align:center">A</td>
+  </tr>
+  <tr>
+    <td><strong>Pool/Tax Detection</strong></td>
+    <td>Niche</td><td>95%</td><td>2-4 mo</td><td>Low/parcel</td><td>Low</td><td>Low</td>
+    <td style="background:#c6f6d5;font-weight:bold;text-align:center">A-</td>
+  </tr>
+  <tr>
+    <td><strong>Real Estate</strong></td>
+    <td>$44.6B</td><td>55%</td><td>9-12 mo</td><td>Medium</td><td>Very High</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B+</td>
+  </tr>
+  <tr>
+    <td><strong>Urban Planning</strong></td>
+    <td>$12.1B</td><td>65%</td><td>6-12 mo</td><td>Medium</td><td>Medium</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B+</td>
+  </tr>
+  <tr>
+    <td><strong>Illegal Dumping</strong></td>
+    <td>Niche</td><td>80%</td><td>4-6 mo</td><td>Low</td><td>Very Low</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B</td>
+  </tr>
+  <tr>
+    <td><strong>Supply Chain / Alt Data</strong></td>
+    <td>$420M+</td><td>50%</td><td>6-9 mo</td><td>Very High</td><td>High</td><td>High</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B</td>
+  </tr>
+  <tr>
+    <td><strong>Disaster Response</strong></td>
+    <td>$12.2B</td><td>55%</td><td>9-12 mo</td><td>High</td><td>Very High</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B</td>
+  </tr>
+  <tr>
+    <td><strong>Construction</strong></td>
+    <td>$5.1B</td><td>50%</td><td>12-18 mo</td><td>High</td><td>High</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B-</td>
+  </tr>
+  <tr>
+    <td><strong>Solar</strong></td>
+    <td>$8.4B</td><td>45%</td><td>12-18 mo</td><td>Medium</td><td>Very High</td><td>Low</td>
+    <td style="background:#fed7d7;font-weight:bold;text-align:center">C+</td>
+  </tr>
+  <tr>
+    <td><strong>Mining</strong></td>
+    <td>Moderate</td><td>50%</td><td>12-18 mo</td><td>High</td><td>Medium</td><td>Medium</td>
+    <td style="background:#fefcbf;font-weight:bold;text-align:center">B-</td>
+  </tr>
+  <tr>
+    <td><strong>Telecom</strong></td>
+    <td>Embedded</td><td>40%</td><td>12+ mo</td><td>High</td><td>High</td><td>Medium</td>
+    <td style="background:#fed7d7;font-weight:bold;text-align:center">C</td>
+  </tr>
+  <tr>
+    <td><strong>HD Mapping / AV</strong></td>
+    <td>$1-66B</td><td>25%</td><td>18+ mo</td><td>Very High</td><td>Very High</td><td>High</td>
+    <td style="background:#fed7d7;font-weight:bold;text-align:center">C</td>
+  </tr>
+</table>
+
+<!-- STRATEGY -->
+<h2 id="strategy">8. Recommended Go-to-Market Strategy</h2>
+
+<h3>Phase 1: Quick Wins (Months 1-6)</h3>
+<div class="summary-box">
+<p><strong>Focus: Agriculture API + Pool/Property Detection</strong></p>
+<p>Leverage the 90%+ technical transfer to agriculture. Ship a field boundary detection + crop health monitoring API using free Sentinel-2 data. Simultaneously, fine-tune object detection for swimming pool/property feature detection &mdash; this is a 2-4 month project that generates revenue from county assessors while building the property analysis muscle for insurance (Phase 2).</p>
+<ul>
+  <li><strong>Agriculture API:</strong> Per-hectare subscription, targeting crop insurance companies and agribusinesses first</li>
+  <li><strong>Pool/Feature Detection:</strong> Per-parcel pricing for county tax assessors, property assessment companies</li>
+  <li><strong>Revenue target:</strong> $50-200K ARR from early design partners</li>
+</ul>
+</div>
+
+<h3>Phase 2: High-Value Verticals (Months 6-18)</h3>
+<div class="summary-box">
+<p><strong>Focus: Insurance Property Risk + Carbon Verification</strong></p>
+<p>Use property detection capabilities from Phase 1 to build toward insurance risk assessment (roof condition, damage, 140+ features). Simultaneously enter carbon credit verification leveraging vegetation and water body detection. Insurance has the highest revenue per customer ($30-100/property); carbon has the fastest market growth (26% CAGR).</p>
+<ul>
+  <li><strong>Insurance:</strong> Start with specific perils (wildfire in West, hail in Plains) for focused traction</li>
+  <li><strong>Carbon:</strong> Partner with carbon project developers for baseline + monitoring contracts</li>
+  <li><strong>Revenue target:</strong> $500K-2M ARR</li>
+</ul>
+</div>
+
+<h3>Phase 3: Platform Expansion (Months 12-24+)</h3>
+<div class="summary-box">
+<p><strong>Focus: Multi-vertical geospatial intelligence platform</strong></p>
+<p>By this stage, the core ML pipeline handles vegetation, water, structures, terrain, and temporal change across multiple domains. Package as a general geospatial feature extraction API with domain-specific endpoints. Add urban planning, disaster response, and construction modules. Explore alternative data products for financial clients (highest revenue per customer).</p>
+<ul>
+  <li><strong>Platform API:</strong> Self-serve developer access with usage-based pricing</li>
+  <li><strong>Enterprise:</strong> Custom deployments for insurance carriers, government agencies</li>
+  <li><strong>Alt Data:</strong> Premium financial data feeds for hedge funds ($100K-1M/year)</li>
+  <li><strong>Revenue target:</strong> $5M+ ARR</li>
+</ul>
+</div>
+
+<h3>Defensibility Strategy</h3>
+<p>The competitive moat builds through three mechanisms: (1) <strong>training data accumulation</strong> &mdash; every customer engagement generates labeled data that improves models across domains; (2) <strong>domain expertise</strong> &mdash; deep understanding of what each vertical actually needs, not just generic feature extraction; and (3) <strong>API integration stickiness</strong> &mdash; once embedded in a customer's workflow (insurance underwriting, farm management, tax assessment), switching costs are high.</p>
+
+<h3>Pricing Framework</h3>
+<table>
+  <tr><th>Vertical</th><th>Model</th><th>Price Range</th><th>Unit</th></tr>
+  <tr><td>Agriculture</td><td>Subscription</td><td>$0.03-0.50</td><td>Per hectare/year</td></tr>
+  <tr><td>Insurance</td><td>Per-property</td><td>$30-100</td><td>Per property report</td></tr>
+  <tr><td>Carbon</td><td>Project-based</td><td>$5K-50K + $2-20K/yr</td><td>Per project</td></tr>
+  <tr><td>Real Estate</td><td>API / subscription</td><td>$10-50 or $500-5K/mo</td><td>Per appraisal or monthly</td></tr>
+  <tr><td>Pool Detection</td><td>Per-parcel</td><td>$0.50-2.00</td><td>Per parcel</td></tr>
+  <tr><td>Urban Planning</td><td>Enterprise</td><td>$50K-500K/yr</td><td>Per municipality</td></tr>
+  <tr><td>Alt Data (Finance)</td><td>Subscription</td><td>$100K-1M+/yr</td><td>Per institutional client</td></tr>
+</table>
+
+<footer>
+  <p><strong>Sources & methodology:</strong> This report synthesizes web research from March 2026 across industry reports (Fortune Business Insights, Grand View Research, MarketsandMarkets, Precedence Research), company websites, SEC filings, press releases, and academic papers. Market size figures represent ranges from multiple sources; CAGR figures are primary-source estimates. Competitor pricing reflects publicly available information and may not reflect negotiated enterprise rates.</p>
+  <p>Generated March 19, 2026</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "name": "fairwayiq-server",
+  "name": "satmap-api-server",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
